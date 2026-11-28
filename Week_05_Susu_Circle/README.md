@@ -2,7 +2,7 @@
 
 A susu is a savings group where members contribute regularly and take turns receiving the pot. This is Step 1 of the Susu Circle project: the interface, built from React components. State (so members can contribute) comes next week.
 
-![Susu Circle screenshot](docs/screenshot.png)
+![Susu Circle screenshot](Week_05_Susu_Circle/src/images/Screenshot 2026-11-28 211046.png)
 
 ## Built with
 
