@@ -1,0 +1,35 @@
+function NoteCard({ id, title, body, pinned, onDelete, onTogglePin }) {
+  return (
+    <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="min-w-0 break-words text-lg font-semibold text-slate-900">{title}</h2>
+        {pinned && (
+          <span className="shrink-0 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
+            Pinned
+          </span>
+        )}
+      </div>
+      <p className="mt-2 break-words text-slate-600">{body}</p>
+      <div className="mt-auto flex gap-2 pt-4">
+        <button
+          type="button"
+          onClick={() => onTogglePin(id)}
+          aria-label={pinned ? `Unpin ${title}` : `Pin ${title}`}
+          className="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          {pinned ? 'Unpin' : 'Pin'}
+        </button>
+        <button
+          type="button"
+          onClick={() => onDelete(id)}
+          aria-label={`Delete ${title}`}
+          className="rounded-md border border-slate-300 bg-white px-3 py-1 text-sm font-medium text-slate-700 hover:border-red-400 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Delete
+        </button>
+      </div>
+    </article>
+  )
+}
+
+export default NoteCard
